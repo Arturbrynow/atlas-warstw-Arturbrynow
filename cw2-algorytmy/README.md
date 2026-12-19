@@ -67,11 +67,12 @@ Wyszukiwanie binarne patrzy na środek pozostałego fragmentu listy. Gdy szukana
 ### Pomiary (poziom 1)
 
 | Szukana wartość | Jest na liście? | Kroki liniowo | Kroki binarnie |
-| --- | --- | --- | --- |
-| | | | |
-| | | | |
+|-----------------|-----------------|---------------|----------------|
+| 35              | Tak             | 12            | 2              |
+| 36              | Nie             | 16            | 4              |
 
 Zdanie o różnicy:
+> Wykonanie binarne w obu przypadkach wykonało mniej porównań.
 
 ### Poziom 2 — błąd w kodzie od AI
 
