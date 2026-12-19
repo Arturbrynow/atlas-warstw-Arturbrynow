@@ -90,11 +90,11 @@
     /* ========== PRZYRZĄD — poniżej nie musisz nic zmieniać na poziomie 0 ========== */
 
     var PRZYKLADY = [
-      { liczba: 0, bity: "0", hex: "0" },
-      { liczba: 1, bity: "1", hex: "1" },
-      { liczba: 10, bity: "1010", hex: "A" },
-      { liczba: 13, bity: "1101", hex: "D" },
-      { liczba: 255, bity: "11111111", hex: "FF" }
+      { liczba: 0, bity: "0000", hex: "00" },
+      { liczba: 1, bity: "0001", hex: "01" },
+      { liczba: 10, bity: "1010", hex: "0A" },
+      { liczba: 13, bity: "1101", hex: "0D" },
+      { liczba: 255, bity: "1111 1111", hex: "FF" }
     ];
 
     function jakoTekst(wynik) {
@@ -114,7 +114,7 @@
       }
       var tekst = wzor === "hex" ? pakiet.tekst.toUpperCase() : pakiet.tekst;
       var oczekiwanyTekst = wzor === "hex" ? String(oczekiwany).toUpperCase() : oczekiwany;
-      var formatOk = wzor === "hex" ? /^[0-9A-F]+$/.test(tekst) : /^[01]+$/.test(tekst);
+      var formatOk = wzor === "hex" ? /^[0-9A-F ]+$/.test(tekst) : /^[01 ]+$/.test(tekst);
       if (!formatOk) {
         return { zgodne: false, opis: "zły format: „" + tekst + "”" };
       }
