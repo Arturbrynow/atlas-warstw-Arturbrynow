@@ -30,10 +30,10 @@ Rysunek jest szkieletem wyszukiwania **liniowego**. GitHub pokazuje go jako diag
 flowchart TD
     A[Start] --> B["Ustaw i = 0 oraz kroki = 0"]
     B --> C{Czy koniec listy}
-    C -->|tak| D["Uzupełnij — co zwrócić, gdy liczby nie ma"]
+    C -->|tak| D["Zwróć 'nie znaleziono'"]
     C -->|nie| E{"Czy element i równy szukanemu"}
     E -->|tak| F["Zwróć pozycję i"]
-    E -->|nie| G["Uzupełnij — co zrobić z i oraz z krokami"]
+    E -->|nie| G["i += 1\nkroki += 1"]
     G --> C
 ```
 
@@ -41,10 +41,17 @@ flowchart TD
 
 Zastąp ten akapit własnym tekstem.
 
-- Wyszukiwanie liniowe idzie tak: …
-- Pola „uzupełnij” powinny znaczyć: …
-- Wyszukiwanie binarne różni się tym, że: …
-- Wyszukiwanie binarne działa na posortowanej liście, bo: …
+- Wyszukiwanie liniowe idzie tak:
+    > Przeszukuje listę od początku do końca, porównując każdy element z szukaną wartością, aż ją znajdzie lub skończy się lista.
+- Pola „uzupełnij” powinny znaczyć:
+    - Dla "Czy koniec listy -> tak":
+        > Jeżeli lista się skończy bez wcześniejszego znalezienia szukanej wartości, zwróć `"nie znaleziono"`.
+    - Dla "Czy element i równy szukanemu -> nie":
+        > Jeżeli bieżący element nie jest równy szukanej wartości, dodaj 1 do indeksu `i` i zmiennej `kroki`.
+- Wyszukiwanie binarne różni się tym, że:
+    > Prównuje element na środku listy z wartością szukaną. Jeżeli wartość szukana jest większa od bieżącej, odrzuca lewą połowę listy, w której szukana wartość nie może się znajdować. W przeciwnym wypadku odrzuca prawą połowę listy. Powtarza czynność, aż znajdzie wartość szukaną lub skończy się lista.
+- Wyszukiwanie binarne działa na posortowanej liście, bo:
+    > Posortowana lista pozwalan na określenie po, której stronie elementu środkowego znajduje się szukana wartość.
 
 Wyszukiwanie binarne patrzy na środek pozostałego fragmentu listy. Gdy szukana liczba jest mniejsza od środkowego elementu, zostaje lewa część. Gdy jest większa — prawa. Za każdym razem odrzucasz około połowy tego, co jeszcze zostało. Na nieposortowanej liście ten wniosek o lewej i prawej części byłby fałszywy.
 
